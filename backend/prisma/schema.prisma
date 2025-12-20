@@ -1,7 +1,6 @@
-
 datasource db {
-  provider = "sqlite"
-  url      = "file:./dev.db"
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 generator client {
@@ -18,7 +17,11 @@ model User {
 
 model ServiceOrder {
   id        String @id @default(uuid())
-  descricao String
+  description String
+  fotoUrl     String?
+  equipmentOk   Boolean  @default(false)
+  areaClean     Boolean  @default(false)
+  testPerformed Boolean  @default(false)
   userId    String
   user      User @relation(fields: [userId], references: [id])
   createdAt DateTime @default(now())

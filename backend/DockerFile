@@ -3,22 +3,20 @@
 # ===============================
 FROM node:18-alpine AS build
 
-# Diretório de trabalho
+# Instala dependências do sistema (OpenSSL)
+RUN apk add --no-cache openssl
+
 WORKDIR /app
 
-# Copia arquivos de dependência
 COPY package*.json ./
-
-# Instala dependências
 RUN npm install
 
-# Copia o restante do código
 COPY . .
 
-# Gera o Prisma Client
+# Gera Prisma Client
 RUN npx prisma generate
 
-# Compila TypeScript
+# Build TypeScript
 RUN npm run build
 
 
@@ -27,19 +25,17 @@ RUN npm run build
 # ===============================
 FROM node:18-alpine
 
+# Instala OpenSSL também no runtime
+RUN apk add --no-cache openssl
+
 WORKDIR /app
 
-# Copia apenas o necessário do build
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/prisma ./prisma
 COPY --from=build /app/package.json ./package.json
 
-# Porta da API
+
 EXPOSE 3333
 
-# Variável padrão (pode ser sobrescrita no docker-compose)
-ENV NODE_ENV=production
-
-# Inicia a aplicação
 CMD ["node", "dist/server.js"]

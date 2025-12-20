@@ -11,7 +11,7 @@ export class AuthService {
   async login(data: any) {
     const user = await new UserRepository().findByEmail(data.email);
     if (!user || !(await bcrypt.compare(data.password, user.password))) {
-      throw new Error("Invalid credentials");
+      return {token: "", secret: ""}
     }
     return { token: jwt.sign({}, "secret", { subject: user.id }) };
   }
