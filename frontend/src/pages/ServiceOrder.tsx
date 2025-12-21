@@ -26,9 +26,7 @@ export default function ServiceOrder() {
     form.append("areaClean", String(areaClean));
     form.append("testPerformed", String(testPerformed));
     if (photo) form.append("photo", photo);
-    const data = {
-      description: description
-    }
+
     await api.post("/os", form, {
       headers: {
         "Content-Type": "multipart/form-data"
