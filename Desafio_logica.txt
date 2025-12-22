@@ -1,0 +1,76 @@
+# QUESTÃO 1 ------------------------------------------------
+arrays1 = [1,4,7]
+arrays2 = [2,3,6]
+result = []
+i = j = 0
+while i < len(arrays1) and j < len(arrays2):
+    if arrays1[i] < arrays2[j]:
+        result.append(arrays1[i])
+        i += 1
+    else:
+        result.append(arrays2[j])
+        j += 1
+while i < len(arrays1):
+    result.append(arrays1[i])
+    i += 1
+while j < len(arrays2):
+    result.append(arrays2[j])
+    j += 1
+
+print(f"Questão 1: {result}")
+
+# QUESTÃO 2 ------------------------------------------------
+text = "Texto exemplo"
+search = "exemplo"
+pos = -1
+for i in range(len(text) - len(search) + 1):
+    j = 0
+    while j < len(search) and text[i + j] == search[j]:
+        j += 1
+    if j == len(search):
+        pos = i
+        break
+print(f"Questão 2: {pos}")
+
+# QUESTÃO 3 ------------------------------------------------
+N = 7
+a = 0
+b = 1
+sequence = []
+for i in range(N):
+    sequence.append(a)
+    a, b = b, a + b
+
+print(f"Questão 3: {sequence}")
+
+# QUESTÃO 4 ------------------------------------------------
+matrix = [[3,5,2],[9,1,4]]
+A = 2
+B = 3
+bigger = matrix[0][0]
+for i in range(A):
+    for j in range(B):
+        if matrix[i][j] > bigger:
+            bigger = matrix[i][j]
+
+print(f"Questão 4: {bigger}")
+
+# QUESTÃO 5 ------------------------------------------------
+N = 4
+count = 0
+num = 2
+result = 1
+while count < N:
+    prime_number = True
+    div = 2
+    while div * div <= num:
+        if num % div == 0:
+            prime_number = False
+            break
+        div += 1
+    if prime_number:
+        result *= num
+        count += 1
+    num += 1
+
+print(f"Questão 5: {result}")

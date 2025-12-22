@@ -1,0 +1,76 @@
+-- 1.
+CREATE TABLE Produto (
+    Id INT PRIMARY KEY,
+    descricao VARCHAR(255) NOT NULL,
+    unidade_medida VARCHAR(50),
+    valor DECIMAL(10,2),
+    tamanho_m2 DECIMAL(10,2)
+);
+
+CREATE TABLE Armazem (
+    Id INT PRIMARY KEY,
+    nome VARCHAR(255) NOT NULL,
+    espaco_disponivel_m2 DECIMAL(10,2)
+);
+
+CREATE TABLE ProdxArmazem (
+    IdProduto INT,
+    IdArmazem INT,
+    Qtd INT,
+    PRIMARY KEY (IdProduto, IdArmazem),
+    FOREIGN KEY (IdProduto) REFERENCES Produto(Id),
+    FOREIGN KEY (IdArmazem) REFERENCES Armazem(Id)
+);
+
+-- 2.
+SELECT 
+    a.Id,
+    a.nome,
+    SUM(p.tamanho_m2 * pa.Qtd) AS total_ocupado_m2
+FROM Armazem a
+LEFT JOIN ProdxArmazem pa ON pa.IdArmazem = a.Id
+LEFT JOIN Produto p ON p.Id = pa.IdProduto
+GROUP BY a.Id, a.nome;
+
+-- 3.
+CREATE PROCEDURE Top5ArmazensPorProduto (@IdProduto INT)
+AS
+BEGIN
+    SELECT TOP 5
+        a.Id,
+        a.nome,
+        pa.Qtd
+    FROM ProdxArmazem pa
+    INNER JOIN Armazem a ON a.Id = pa.IdArmazem
+    WHERE pa.IdProduto = @IdProduto
+    ORDER BY pa.Qtd DESC;
+END;
+
+-- 4.
+SELECT 
+    p.Id,
+    p.descricao,
+    COUNT(pa.IdArmazem) AS qtd_armazens
+FROM Produto p
+INNER JOIN ProdxArmazem pa ON pa.IdProduto = p.Id
+GROUP BY p.Id, p.descricao
+ORDER BY qtd_armazens DESC;
+
+-- 5.
+SELECT 
+    p.Id,
+    p.descricao
+FROM Produto p
+LEFT JOIN ProdxArmazem pa ON pa.IdProduto = p.Id
+WHERE pa.IdProduto IS NULL;
+
+-- 6.
+SELECT 
+    a.Id,
+    a.nome,
+    SUM(p.valor * pa.Qtd) AS valor_total
+FROM Armazem a
+INNER JOIN ProdxArmazem pa ON pa.IdArmazem = a.Id
+INNER JOIN Produto p ON p.Id = pa.IdProduto
+GROUP BY a.Id, a.nome
+ORDER BY valor_total DESC;
