@@ -53,6 +53,7 @@ e execução via Docker.
 
 ```bash
 docker-compose up --build
+docker-compose exec backend npm run db:seed
 ```
 
 Frontend: http://localhost:3000  
